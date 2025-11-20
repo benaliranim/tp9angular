@@ -1,0 +1,82 @@
+<div class="container mt-4">
+  <h2>Modifier un Meuble :</h2>
+
+  <form #f="ngForm" (ngSubmit)="updateMeuble()" novalidate>
+
+    <!-- ID Meuble (disabled) -->
+    <div class="col-sm-2 mb-3">
+      <label>ID Meuble</label>
+      <input type="text" class="form-control"
+             [(ngModel)]="currentMeuble.idmeuble" name="idmeuble" disabled>
+    </div>
+
+    <!-- Nom Meuble -->
+    <div class="col-sm-4 mb-3">
+      <label>Nom Meuble</label>
+      <input type="text" class="form-control"
+             [(ngModel)]="currentMeuble.nommeuble" name="nommeuble"
+             required minlength="3" #nommeuble="ngModel">
+      <div *ngIf="(nommeuble.invalid && (nommeuble.dirty || nommeuble.touched || f.submitted))"
+           class="text-danger">
+        Le nom doit contenir au moins 3 caractères.
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="col-sm-6 mb-3">
+      <label>Description</label>
+      <input type="text" class="form-control"
+             [(ngModel)]="currentMeuble.description" name="description"
+             required minlength="5" #description="ngModel">
+      <div *ngIf="(description.invalid && (description.dirty || description.touched || f.submitted))"
+           class="text-danger">
+        La description doit contenir au moins 5 caractères.
+      </div>
+    </div>
+
+    <!-- Prix -->
+    <div class="col-sm-2 mb-3">
+      <label>Prix (DT)</label>
+      <input type="number" class="form-control"
+             [(ngModel)]="currentMeuble.prix" name="prix"
+             required min="1" #prix="ngModel">
+      <div *ngIf="(prix.invalid && (prix.dirty || prix.touched || f.submitted))"
+           class="text-danger">
+        Le prix doit être supérieur à 0.
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="col-sm-6 mb-3">
+      <label>Email</label>
+      <input type="email" class="form-control"
+             [(ngModel)]="currentMeuble.email" name="email"
+             required email #email="ngModel">
+      <div *ngIf="(email.invalid && (email.dirty || email.touched || f.submitted))"
+           class="text-danger">
+        Entrez un email valide.
+      </div>
+    </div>
+
+    <!-- Matériau -->
+    <div class="col-sm-4 mb-3">
+      <label>Matériau</label>
+      <select class="form-control form-control-lg"
+              [(ngModel)]="currentMateriauId" name="idmateriau"
+              required #idmateriau="ngModel">
+        @for(cat of materiaus; track cat.idmateriau) {
+          <option [value]="cat.idmateriau">{{ cat.nommateriau }}</option>
+        }
+      </select>
+      <div *ngIf="(idmateriau.invalid && (idmateriau.dirty || idmateriau.touched || f.submitted))"
+           class="text-danger">
+        Le matériau est obligatoire.
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button type="submit" class="btn btn-success">Modifier</button>
+    </div>
+
+  </form>
+</div>
